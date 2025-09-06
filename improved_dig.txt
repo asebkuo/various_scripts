@@ -1,0 +1,41 @@
+
+for i=1,arg[1],1 do
+
+	-- mine forward
+	for j=1,arg[2],1, do
+		turtle.dig()
+		while (turtle.detect()) do
+			turtle.dig()
+		end
+		turtle.forward()
+	end
+
+	-- go up and turn around
+	turtle.digUp()
+	turtle.up()
+	turtle.turnLeft()
+	turtle.turnLeft()
+
+	-- mine back
+	for j=1,arg[2],1 do
+		turtle.dig()
+		while (turtle.detect()) do
+			turtle.dig()
+		end
+		turtle.forward()
+	end
+	turtle.down()
+	
+	-- go to the right
+	turtle.turnRight()
+	turtle.dig()
+	turtle.forward()
+	turtle.turnRight()
+end
+
+-- come back
+turtle.turnRight()
+for i=1,arg[1],1 do
+	turtle.forward()
+end
+
